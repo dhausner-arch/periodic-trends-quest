@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigation 2 — Periodic Trends Quest</title>
+<style>
+:root{--ink:#172033;--muted:#5d687b;--paper:#f5f7fb;--card:#fff;--accent:#3559c7;--pale:#e8edff;--line:#dce2ee;--good:#147a4b;--bad:#b54735}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#182b62,#3559c7);color:white;padding:30px 18px}.wrap{max-width:960px;margin:auto;padding:0 16px}
+h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.1}header p{margin:10px 0 0;color:#e7ebff}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0}
+label.field{font-weight:650;font-size:14px}.meta input{margin-top:5px}
+input,textarea,select{font:inherit;color:var(--ink);width:100%;border:1px solid #bfc9da;border-radius:9px;padding:10px;background:white}
+textarea{min-height:85px;resize:vertical}.progressbox,.round,.result{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin:18px 0}
+.progressbox{position:sticky;top:8px;z-index:5;box-shadow:0 4px 18px #17203312}.progressrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.bar{height:9px;background:#e8ecf4;border-radius:20px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+.round h2{margin:0 0 4px;font-size:22px}.hint{color:var(--muted);margin:0 0 15px}
+.q{padding:15px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}.q h3{font-size:16px;margin:0 0 9px}
+.choices{display:grid;gap:8px}.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);padding:9px 11px;border-radius:9px;background:#fbfcff}.choice input{width:auto;margin-top:4px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{border:1px solid var(--line);padding:9px;text-align:center}th{background:#f1f4fa}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{border:0;border-radius:10px;padding:12px 17px;font:700 15px system-ui;cursor:pointer}
+.primary{background:var(--accent);color:white}.secondary{background:var(--pale);color:#243d91}.reset{background:#edf0f5;color:#334155}
+.result{display:none;border:2px solid var(--accent)}.feedback{margin:8px 0;padding:10px;border-radius:8px;background:#f3f5fa}.correct{color:var(--good);font-weight:700}.incorrect{color:var(--bad);font-weight:700}.note{font-size:13px;color:var(--muted)}
+button:focus,input:focus,textarea:focus{outline:3px solid #9fb2ff;outline-offset:1px}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{.progressbox,.actions,button{display:none!important}.round{break-inside:avoid;box-shadow:none}.result{display:block!important}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>🧭 Periodic Trends Quest</h1><p>Investigation 2 • Team review challenge</p></div></header>
+<main class="wrap">
+<div class="meta">
+<label class="field">Student / Team name<input id="student" placeholder="Enter your name or team"></label>
+<label class="field">Class / Period<input id="period" placeholder="Enter class or period"></label>
+</div>
+<div class="progressbox"><div class="progressrow"><span id="progressText">0 of 9 questions answered</span><span id="scoreLive">Score: —</span></div><div class="bar"><div class="fill" id="progressFill"></div></div></div>
+<p><strong>How to play:</strong> Work with your team and enter an answer for each challenge. Show your reasoning for explanation questions. Select <em>Check My Answers</em> when you are finished. Some questions are automatically scored; written explanations are for teacher review.</p>
+
+<section class="round">
+<h2>Round 1 — Periodic Table Time Machine</h2><p class="hint">Investigate how the periodic table developed and how it is organized.</p>
+<div class="q"><h3>1. What is the difference between the way Mendeleev ordered the elements in his periodic table and the way the modern periodic table is ordered?</h3><textarea id="q1" placeholder="Explain the basis for each arrangement..."></textarea></div>
+<div class="q"><h3>2. Identify the element described in each clue.</h3>
+<p>a. Group 3, row 5<br>b. Column 6, Period 4<br>c. Metalloid in row 2<br>d. Third column of the p-block, Period 4</p>
+<textarea id="q2" placeholder="a. ...   b. ...   c. ...   d. ..."></textarea></div>
+</section>
+
+<section class="round">
+<h2>Round 2 — Atomic Radius Face-Off</h2><p class="hint">Use periodic trends to decide which atom or ion is larger.</p>
+<div class="q"><h3>3. For each pair, state which atom has the larger atomic radius.</h3>
+<p>a. potassium or rubidium<br>b. magnesium or aluminum<br>c. bromine or iodine<br>d. oxygen or nitrogen</p>
+<textarea id="q3" placeholder="a. ...   b. ...   c. ...   d. ..."></textarea></div>
+<div class="q"><h3>4. Choose the species with the larger radius in each pair.</h3>
+<p>a. chlorine atom or chloride ion<br>b. sodium atom or sodium ion<br>c. oxide ion or sulfide ion</p>
+<textarea id="q4" placeholder="a. ...   b. ...   c. ..."></textarea></div>
+</section>
+
+<section class="round">
+<h2>Round 3 — Element X: The Mystery Element</h2><p class="hint">Use the number of protons to locate the element and predict its properties.</p>
+<div class="q"><h3>5. Element X has 13 protons.</h3>
+<p>a. To which group and period does X belong?<br>b. Is X a metal, nonmetal, or metalloid?<br>c. How many valence electrons does an atom of X have?<br>d. What is the effective nuclear charge experienced by the valence electrons of X?</p>
+<textarea id="q5" placeholder="a. ...   b. ...   c. ...   d. ..."></textarea></div>
+</section>
+
+<section class="round">
+<h2>Round 4 — Ionization Energy Investigators</h2><p class="hint">Use the data table to identify the periodic-table groups.</p>
+<div class="q"><h3>6. The table shows two sets of first ionization energies. One set is made up of elements in Group 1A. The other set is made up of elements in Group 7A. Which set belongs to which group? Explain how you know.</h3>
+<table><thead><tr><th>Set 1<br>First Ionization Energy (kJ/mol)</th><th>Set 2<br>First Ionization Energy (kJ/mol)</th></tr></thead><tbody><tr><td>1681</td><td>1312</td></tr><tr><td>1251</td><td>520</td></tr><tr><td>1140</td><td>496</td></tr><tr><td>1008</td><td>419</td></tr></tbody></table>
+<textarea id="q6" placeholder="Set 1 is Group ... because ..."></textarea></div>
+<div class="q"><h3>7. Explain how ionization energy and electron affinity are basically measures of energy of opposite processes, but both generally increase from left to right in a period.</h3><textarea id="q7"></textarea></div>
+<div class="q"><h3>8. Explain the trend that both atomic radius and ionic radius increase going down a group in the periodic table.</h3><textarea id="q8"></textarea></div>
+<div class="q"><h3>9. Explain why the second ionization energy for elements in Group 1 is significantly higher than the second ionization energy for elements in Group 2.</h3><textarea id="q9"></textarea></div>
+</section>
+
+<div class="actions"><button class="primary" onclick="checkAnswers()">Check My Answers</button><button class="secondary" onclick="window.print()">Print My Responses</button><button class="reset" onclick="resetQuest()">Start Over</button></div>
+<section class="result" id="result" aria-live="polite"><h2>Your Quest Results</h2><p id="resultSummary"></p><div id="feedback"></div><p class="note">The automatic score covers questions with concise, definite answers. Explanation questions are not automatically graded. This page does not send or save answers to your teacher; print your responses or show this screen when finished.</p></section>
+</main><footer>Investigation 2 • Periodic Trends Quest</footer>
+<script>
+const ids=Array.from({length:9},(_,i)=>'q'+(i+1));
+function norm(s){return s.toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'}[c])).replace(/[.,;:()\-]/g,' ').replace(/\s+/g,' ').trim()}
+function updateProgress(){let n=ids.filter(id=>document.getElementById(id).value.trim()).length;document.getElementById('progressText').textContent=n+' of 9 questions answered';document.getElementById('progressFill').style.width=(n/9*100)+'%'}
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',updateProgress));
+function checkAnswers(){
+ updateProgress();let checks=[
+ ['q2',v=>['scandium chromium boron gallium','scandium chromium boron gallium'].every(x=>v.includes(x)), 'a. Scandium; b. Chromium; c. Boron; d. Gallium.'],
+ ['q3',v=>v.includes('rubidium')&&v.includes('magnesium')&&v.includes('iodine')&&v.includes('nitrogen'),'a. Rubidium; b. Magnesium; c. Iodine; d. Nitrogen.'],
+ ['q4',v=>(v.includes('chloride')||v.includes('cl'))&&(v.includes('sodium atom')||v.includes('na atom')||v.includes('sodium'))&&(v.includes('sulfide')||v.includes('s2')),'a. Chloride ion; b. Sodium atom; c. Sulfide ion.'],
+ ['q5',v=>v.includes('aluminum')||v.includes('aluminium')||v.includes('13')||v.includes('3a'),'X is aluminum: Group 13 (3A), Period 3; metal; 3 valence electrons; Zeff ≈ +3 in the simplified core-electron model.'],
+ ['q6',v=>v.includes('set 1')&&v.includes('7')&&v.includes('set 2')&&v.includes('1'),'Set 1 is Group 7A; Set 2 is Group 1A. Group 7A values are generally higher.']
+ ];
+ let earned=0,lines=[];
+ checks.forEach(([id,test,key])=>{let v=norm(document.getElementById(id).value),ok=test(v);if(ok)earned++;lines.push('<div class="feedback"><strong>'+id.toUpperCase()+'</strong> — <span class="'+(ok?'correct':'incorrect')+'">'+(ok?'Looks correct':'Review this answer')+'</span><br>'+key+'</div>')});
+ let total=checks.length;
+ document.getElementById('resultSummary').textContent='Automatic check: '+earned+' / '+total+' ('+Math.round(earned/total*100)+'%). This is a partial score; questions 1, 7, 8, and 9 require teacher review.';
+ document.getElementById('feedback').innerHTML=lines.join('');
+ document.getElementById('result').style.display='block';document.getElementById('scoreLive').textContent='Auto-check: '+earned+'/'+total;
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetQuest(){if(!confirm('Clear all answers and start over?'))return;document.querySelectorAll('input,textarea').forEach(e=>e.value='');document.getElementById('result').style.display='none';document.getElementById('scoreLive').textContent='Score: —';updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
+updateProgress();
+</script></body></html>
